@@ -1,0 +1,32 @@
+# Question: US Federal Personal Income Tax Calculator for 2009
+# Archibong Bryan Ndikara - B24SEN1084
+# Department: Software Engineering
+
+# This program calculates the federal income tax based on filing status and taxable income using the 2009 tax brackets
+
+def calculate_tax(status, income):
+    brackets = [
+        [8350, 33950, 82250, 171550, 372950],      # Single
+        [16700, 67900, 137050, 208850, 372950],    # Married Jointly
+        [8350, 33950, 68525, 104425, 186475],      # Married Separately
+        [11950, 45500, 117450, 190200, 372950]     # Head of Household
+    ]
+
+    rates = [0.10, 0.15, 0.25, 0.28, 0.33, 0.35]
+
+    if status < 0 or status > 3 or income < 0:
+        raise ValueError("Invalid input")
+
+    tax = 0
+    prev = 0
+
+    for i, limit in enumerate(brackets[status]):
+        if income > limit:
+            tax += (limit - prev) * rates[i]
+            prev = limit
+        else:
+            tax += (income - prev) * rates[i]
+            return tax
+
+    tax += (income - brackets[status][-1]) * rates[-1]
+    return tax
